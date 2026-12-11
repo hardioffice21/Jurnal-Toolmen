@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d6fb8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Jurnal Laporan Toolmen – SMK Binawiyata</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--tx:#1b2430;--mu:#5d6b7b;--bd:#d9e0e8;--pr:#1d6fb8;--prt:#fff;--ac:#e8f1fa;--dg:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121820;--card:#1b2530;--tx:#e8edf3;--mu:#9aa8b8;--bd:#2d3a48;--pr:#4a9ae0;--prt:#0b1118;--ac:#223446;--dg:#ef7b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121820;--card:#1b2530;--tx:#e8edf3;--mu:#9aa8b8;--bd:#2d3a48;--pr:#4a9ae0;--prt:#0b1118;--ac:#223446;--dg:#ef7b6e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--pr);color:var(--prt);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:.82rem;color:var(--mu);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:70px;resize:vertical}
+.full{grid-column:1/-1}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px}
+button.p{background:var(--pr);color:var(--prt);border-color:var(--pr);font-weight:600}
+button.d{color:var(--dg);padding:5px 9px;font-size:.82rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.hint{font-size:.8rem;color:var(--mu)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:top;font-size:.9rem}
+th{background:var(--ac);font-size:.8rem}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);cursor:zoom-in}
+.chip{font-size:.75rem;background:var(--ac);border-radius:6px;padding:3px 7px;word-break:break-all}
+.pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.empty{text-align:center;color:var(--mu);padding:24px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+.sig{display:none}
+@media print{
+ :root{--bg:#fff;--card:#fff;--tx:#000;--mu:#333;--bd:#999;--ac:#eee}
+ @page{size:A4;margin:0}
+ body{font-size:12px}.wrap{padding:15mm}.noprint,#lb{display:none!important}
+ header{background:none;color:#000;border:0;border-bottom:2px solid #000;border-radius:0;padding:0 0 8px}
+ .card{border:0;padding:0}.sig{display:flex;justify-content:space-between;margin-top:40px}
+ .thumbs img{width:40px;height:40px}.tw{overflow:visible}table{min-width:0}
+}
+.btnl{display:inline-block;margin:0;cursor:pointer;border:1px solid var(--bd);border-radius:8px;padding:9px 14px;color:var(--tx);font-size:1rem;font-weight:400}
+@media print{.btnl{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Jurnal Laporan Toolmen</h1>
+ <p>Laboratorium Praktik · SMK Binawiyata</p>
+ <p id="ph" class="hint" style="color:inherit"></p>
+ <p id="st" class="hint noprint" style="color:inherit"></p>
+</header>
+
+<div class="card noprint">
+ <h2>Data Toolmen</h2>
+ <div class="grid">
+  <div><label for="nm">Nama Toolmen</label><input id="nm" placeholder="Nama lengkap"></div>
+ </div>
+</div>
+
+<div class="card noprint">
+ <h2>Tambah Kegiatan</h2>
+ <div class="grid">
+  <div><label for="tgl">Tanggal</label><input type="date" id="tgl"></div>
+  <div><label for="hari">Hari</label><input id="hari" readonly></div>
+  <div><label for="mulai">Waktu Mulai</label><input type="time" id="mulai" value="07:00"></div>
+  <div><label for="selesai">Waktu Selesai</label><input type="time" id="selesai" value="08:00"></div>
+  <div class="full"><label for="jenis">Jenis Pekerjaan</label>
+   <select id="jenis">
+    <option>Persiapan alat &amp; bahan praktik</option>
+    <option>Mendampingi kegiatan praktik siswa</option>
+    <option>Perawatan / pemeliharaan alat</option>
+    <option>Perbaikan alat / troubleshooting</option>
+    <option>Inventarisasi alat &amp; bahan</option>
+    <option>Peminjaman / pengembalian alat</option>
+    <option>Kebersihan &amp; kerapian lab</option>
+    <option>Administrasi &amp; pelaporan</option>
+    <option value="__lain">Lainnya…</option>
+   </select>
+   <input id="lain" placeholder="Tulis jenis pekerjaan" style="display:none;margin-top:8px">
+  </div>
+  <div class="full"><label for="lab">Laboratorium</label>
+   <input id="lab" list="labs" placeholder="Pilih atau ketik nama laboratorium">
+   <datalist id="labs"><option value="Lab Komputer"><option value="Lab TKJ"><option value="Lab Multimedia"><option value="Lab Otomotif"><option value="Lab Akuntansi"><option value="Lab Bahasa"><option value="Lab IPA"></datalist>
+  </div>
+  <div class="full"><label for="ket">Keterangan (opsional)</label><textarea id="ket" placeholder="Uraian singkat kegiatan"></textarea></div>
+  <div class="full"><label for="file">Lampiran (foto / PDF, boleh lebih dari satu)</label>
+   <input type="file" id="file" multiple accept="image/*,.pdf">
+   <div class="pv" id="pv"></div>
+  </div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="p" id="simpan">Simpan Kegiatan</button><span class="hint" id="msg"></span></div>
+</div>
+
+<div class="card">
+ <div class="row noprint" style="justify-content:space-between;margin-bottom:10px">
+  <h2 style="margin:0">Riwayat Jurnal</h2>
+  <div class="row"><div><label for="bln">Filter bulan</label><input type="month" id="bln"></div>
+   <button id="dl" class="p" style="display:none">Unduh Cadangan (CSV)</button><button id="mig" style="display:none"></button><button id="cetak">Cetak / PDF</button><button id="cad">Cadangkan Data</button><label class="btnl">Pulihkan Data<input type="file" id="pul" accept=".json" hidden></label><span class="hint" id="msg2"></span></div>
+ </div>
+ <div class="tw">
+  <table>
+   <thead><tr><th>No</th><th>Hari / Tanggal</th><th>Waktu</th><th>Jenis Pekerjaan</th><th>Laboratorium</th><th>Lampiran</th><th class="noprint"></th></tr></thead>
+   <tbody id="tb"></tbody>
+  </table>
+ </div>
+ <div class="sig"><div>Toolmen<br><br><br><br><span class="nmp">( ................ )</span></div><div>Kepala Sekolah<br><br><br><br>( ................ )</div></div>
+ <p class="hint noprint" style="margin-top:12px">Data tersimpan di HP/komputer ini. Gunakan Cadangkan Data secara berkala, lalu Pulihkan Data untuk memindahkannya ke perangkat lain.</p>
+</div>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let db,entries=[],pending=[];
+
+function openDB(){return new Promise(res=>{
+ setTimeout(res,1500);
+ try{const r=indexedDB.open('jurnalLaboran',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id'});
+  r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res();r.onblocked=()=>res();
+ }catch(e){res()}})}
+const LSP='jl_e_';
+function toBlob(u){try{const p=u.split(','),m=p[0].match(/:(.*?);/)[1],s=atob(p[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})}catch(e){return new Blob([])}}
+function rd(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)})}
+function shrink(b){return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r('');im.src=URL.createObjectURL(b)})}
+async function ser(o){const fs=[];for(const f of o.files){let d='';if(f.type.startsWith('image/'))d=await shrink(f.blob);else if(f.blob.size<300000)d=await rd(f.blob);fs.push({name:f.name,type:d?d.slice(5,d.indexOf(';')):f.type,d})}return Object.assign({},o,{files:fs})}
+function lsAll(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LSP)){const o=JSON.parse(localStorage.getItem(k));o.files=(o.files||[]).map(f=>({name:f.name,type:f.type,blob:f.d?toBlob(f.d):new Blob([])}));out.push(o)}}}catch(e){}return out}
+async function all(){const a=await idbAll(),b=lsAll(),ids=new Set(a.map(x=>x.id));return a.concat(b.filter(x=>!ids.has(x.id)))}
+async function put(o){if(await idbPut(o))return 'idb';try{localStorage.setItem(LSP+o.id,JSON.stringify(await ser(o)));return 'ls'}catch(e){return 'mem'}}
+async function del(id){await idbDel(id);try{localStorage.removeItem(LSP+id)}catch(e){}}
+function idbAll(){return new Promise(res=>{if(!db)return res([]);
+ try{const q=db.transaction('e').objectStore('e').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function idbPut(o){return new Promise(res=>{if(!db)return res(false);setTimeout(()=>res(false),4000);
+ try{const t=db.transaction('e','readwrite');t.objectStore('e').put(o);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}
+function idbDel(id){return new Promise(res=>{if(!db)return res();
+ try{const t=db.transaction('e','readwrite');t.objectStore('e').delete(id);t.oncomplete=()=>res()}catch(e){res()}})}
+
+function fmt(d){const x=new Date(d+'T00:00:00');return HARI[x.getDay()]+', '+x.getDate()+' '+BLN[x.getMonth()]+' '+x.getFullYear()}
+function today(){const n=new Date(),p=v=>String(v).padStart(2,'0');return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())}
+function setHari(){$('hari').value=$('tgl').value?HARI[new Date($('tgl').value+'T00:00:00').getDay()]:''}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function loadProf(){try{$('nm').value=localStorage.getItem('jl_nm')||'';$('lab').value=localStorage.getItem('jl_lab')||''}catch(e){}head()}
+function saveProf(){try{localStorage.setItem('jl_nm',$('nm').value)}catch(e){}head()}
+function head(){const n=$('nm').value.trim();
+ $('ph').textContent=n?'Toolmen: '+n:'';
+ document.querySelector('.nmp').textContent='( '+(n||'................')+' )'}
+
+function render(){
+ const f=$('bln').value;
+ const list=entries.filter(e=>!f||e.tgl.startsWith(f)).sort((a,b)=>(a.tgl+a.mulai).localeCompare(b.tgl+b.mulai));
+ const tb=$('tb');tb.innerHTML='';
+ if(!list.length){tb.innerHTML='<tr><td colspan="7" class="empty">Belum ada kegiatan tercatat.</td></tr>';return}
+ list.forEach((e,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+esc(fmt(e.tgl))+'</td><td>'+esc(e.mulai)+' – '+esc(e.selesai)+'</td><td><strong>'+esc(e.jenis)+'</strong>'+(e.ket?'<div class="hint">'+esc(e.ket)+'</div>':'')+(e.oleh?'<div class="hint">Oleh: '+esc(e.oleh)+'</div>':'')+'</td><td>'+esc(e.lab||'–')+'</td><td></td><td class="noprint"></td>';
+  const lc=tr.children[5],th=document.createElement('div');th.className='thumbs';
+  (e.files||[]).forEach(f=>{
+   if(f.type.startsWith('image/')){const im=document.createElement('img');im.src=f.blob?URL.createObjectURL(f.blob):'/_blob/'+f.id;im.alt=f.name;im.onclick=()=>{$('lb').firstElementChild.src=im.src;$('lb').style.display='flex'};th.appendChild(im)}
+   else{const c=document.createElement(f.id?'a':'span');c.className='chip';c.textContent=f.name;if(f.id){c.href='/_blob/'+f.id;c.target='_blank';c.rel='noopener'}th.appendChild(c)}
+  });
+  if(!(e.files||[]).length)lc.textContent='–';else lc.appendChild(th);
+  const b=document.createElement('button');b.className='d';b.textContent='Hapus';let armed=false;
+  b.onclick=async()=>{if(!armed){armed=true;b.textContent='Yakin?';setTimeout(()=>{armed=false;b.textContent='Hapus'},2500);return}
+   try{if(DB)await DB.doc('entries/'+e.id).delete();else{await del(e.id);entries=entries.filter(x=>x.id!==e.id);render()}}catch(x){$('msg2').textContent='Tidak bisa menghapus: izin akses tidak cukup.'}};
+  tr.children[6].appendChild(b);tb.appendChild(tr);
+ });
+}
+
+$('tgl').onchange=setHari;
+$('jenis').onchange=()=>{$('lain').style.display=$('jenis').value==='__lain'?'block':'none'};
+$('nm').oninput=saveProf;$('bln').onchange=render;
+$('lb').onclick=()=>{$('lb').style.display='none'};
+$('file').onchange=()=>{
+ pending=[...$('file').files].map(f=>({name:f.name,type:f.type||'application/octet-stream',blob:f}));
+ $('pv').innerHTML=pending.map(f=>'<span class="chip">'+esc(f.name)+'</span>').join('');
+};
+$('simpan').onclick=async()=>{
+ const m=$('msg');
+ const jenis=$('jenis').value==='__lain'?$('lain').value.trim():$('jenis').value;
+ const lab=$('lab').value.trim();
+ if(!$('tgl').value||!jenis||!lab){m.textContent='Tanggal, jenis pekerjaan, dan laboratorium wajib diisi.';return}
+ if($('selesai').value<=$('mulai').value){m.textContent='Waktu selesai harus setelah waktu mulai.';return}
+ const o={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),tgl:$('tgl').value,mulai:$('mulai').value,selesai:$('selesai').value,jenis,lab,ket:$('ket').value.trim(),files:pending};
+ try{localStorage.setItem('jl_lab',lab)}catch(e){}
+ o.oleh=$('nm').value.trim();
+ let mode;
+ if(DB){try{m.textContent='Menyimpan…';await toCloud(o);mode='cloud'}catch(e){m.textContent=e&&e.code==='no_assets'?'Anda tidak punya izin mengunggah lampiran. Simpan tanpa lampiran, atau minta akses Editor.':'Gagal menyimpan online: '+String((e&&e.message)||'periksa izin akses').slice(0,120);return}}
+ else{mode=await put(o);entries.push(o)}
+ pending=[];$('file').value='';$('pv').innerHTML='';$('ket').value='';$('lain').value='';
+ if(mode==='mem')m.textContent='Tersimpan sementara saja: browser ini tidak mengizinkan penyimpanan permanen, data hilang jika halaman ditutup.';
+ else{m.textContent='Tersimpan ✓';setTimeout(()=>m.textContent='',2500)}
+ render();
+};
+
+const HDR=['No','Hari','Tanggal','Waktu Mulai','Waktu Selesai','Jenis Pekerjaan','Laboratorium','Keterangan','Lampiran','Nama Toolmen'];
+function q(v){let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+async function unduh(){
+ const f=$('bln').value,m=$('msg2');
+ const list=entries.filter(e=>!f||e.tgl.startsWith(f)).sort((a,b)=>(a.tgl+a.mulai).localeCompare(b.tgl+b.mulai));
+ if(!list.length){m.textContent='Tidak ada data untuk diunduh.';return}
+ const rows=[HDR].concat(list.map((e,i)=>[i+1,HARI[new Date(e.tgl+'T00:00:00').getDay()],e.tgl,e.mulai,e.selesai,e.jenis,e.lab||'',e.ket||'',(e.files||[]).map(x=>x.name).join('; '),e.oleh||$('nm').value.trim()]));
+ const csv='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+ dlFile('jurnal-toolmen-'+(f||'semua')+'.csv',csv,'text/csv;charset=utf-8');m.textContent='Berkas diunduh ✓';
+ setTimeout(()=>m.textContent='',4000);
+}
+$('dl').onclick=unduh;
+let DB=null,AS=null,loaded=false;
+async function resize(b){if(!b.type.startsWith('image/')||b.type==='image/svg+xml'||b.type==='image/gif')return b;return new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));if(k===1&&b.size<1500000){r(b);return}const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(x=>r(x||b),'image/jpeg',.8)};im.onerror=()=>r(b);im.src=URL.createObjectURL(b)})}
+async function toCloud(o){
+ const fs=[];
+ for(const f of (o.files||[]).filter(x=>x.blob&&x.blob.size)){
+  if(!AS)throw {code:'no_assets'};
+  const b=await resize(f.blob);
+  const r=await AS.upload(b,b.type&&b.type!=='application/octet-stream'?{}:{type:f.type});
+  fs.push({name:f.name,type:r.contentType,id:r.id});
+ }
+ await DB.doc('entries/'+o.id).set({tgl:o.tgl,mulai:o.mulai,selesai:o.selesai,jenis:o.jenis,lab:o.lab||'',ket:o.ket||'',oleh:o.oleh||'',files:fs,ts:Date.now()});
+}
+function startCloud(loc){
+ const ok='Mode online: data dibagikan ke semua toolmen yang punya akses';
+ $('st').textContent=ok;
+ setTimeout(()=>{if(!loaded)$('st').textContent='Menunggu data online… (periksa koneksi)'},10000);
+ DB.collection('entries').onSnapshot(s=>{loaded=true;$('st').textContent=ok;entries=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},
+  e=>{$('st').textContent='Data online tidak dapat dibaca ('+((e&&e.code)||'error')+')'});
+ if(loc.length){const b=$('mig');b.style.display='';b.textContent='Pindahkan '+loc.length+' data lokal ke online';
+  b.onclick=async()=>{b.disabled=true;let n=0;for(const o of loc){try{await toCloud(o);await del(o.id);n++}catch(e){}}b.textContent=n+' data dipindahkan';setTimeout(()=>b.style.display='none',3000);b.disabled=false}}
+}
+function dlFile(n,t,ty){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+$('dl').style.display='';
+$('cetak').onclick=()=>window.print();
+$('cad').onclick=async()=>{const m=$('msg2');if(!entries.length){m.textContent='Belum ada data.';return}
+ const l=[];for(const e of entries)l.push(await ser(e));dlFile('jurnal-toolmen-cadangan.json',JSON.stringify(l),'application/json');m.textContent='Cadangan diunduh ✓';setTimeout(()=>m.textContent='',4000)};
+$('pul').onchange=async ev=>{const m=$('msg2'),f=ev.target.files[0];if(!f)return;
+ try{const a=JSON.parse(await f.text()),ids=new Set(entries.map(x=>x.id));let n=0;
+  for(const o of a){if(!o||!o.id||!o.tgl||ids.has(o.id))continue;o.files=(o.files||[]).map(x=>({name:x.name,type:x.type,blob:x.d?toBlob(x.d):new Blob([])}));await put(o);entries.push(o);n++}
+  render();m.textContent=n+' kegiatan dipulihkan.'}catch(e){m.textContent='Berkas cadangan tidak valid.'}
+ ev.target.value='';setTimeout(()=>m.textContent='',5000)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+(async()=>{
+ $('tgl').value=today();setHari();
+ const n=new Date();$('bln').value=today().slice(0,7);
+ loadProf();await openDB();
+ try{if(window.claude&&claude.use){DB=await claude.use('db');AS=await claude.use('assets')}}catch(e){DB=null}
+ const loc=await all();
+ if(DB)startCloud(loc);else{entries=loc;$('st').textContent='Mode lokal: data hanya tersimpan di perangkat ini';render()}
+})();
+</script>
+</body>
+</html>
